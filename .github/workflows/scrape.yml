@@ -2,8 +2,11 @@ name: Scrape rec center counts
 
 on:
   schedule:
-    - cron: "*/15 * * * *"   # every 15 min (GitHub may run it a few minutes late)
-  workflow_dispatch:          # lets you click "Run workflow" manually
+    # Every 30 min at :07 and :37 (GitHub drops more runs at the top of the hour).
+    # Cron is UTC: 13:00-06:59 UTC covers 6:00 AM-10:30 PM Pacific in both PST and PDT.
+    # The "Check open hours" step skips runs outside IMA hours.
+    - cron: "7,37 13-23,0-6 * * *"
+  workflow_dispatch:          # lets you click "Run workflow" manually (always scrapes)
 
 permissions:
   contents: write
@@ -12,12 +15,25 @@ jobs:
   scrape:
     runs-on: ubuntu-latest
     steps:
+      - name: Check open hours (6:00 AM-10:30 PM Pacific)
+        id: hours
+        run: |
+          now=$(TZ=America/Los_Angeles date +%H%M)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || { [ "$now" -ge 0600 ] && [ "$now" -le 2230 ]; }; then
+            echo "open=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "IMA closed at $now Pacific, skipping"
+          fi
       - uses: actions/checkout@v4
+        if: steps.hours.outputs.open == 'true'
       - uses: actions/setup-python@v5
+        if: steps.hours.outputs.open == 'true'
         with:
           python-version: "3.12"
       - run: python scrape.py
+        if: steps.hours.outputs.open == 'true'
       - name: Commit new data
+        if: steps.hours.outputs.open == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
