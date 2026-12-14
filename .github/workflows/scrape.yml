@@ -2,14 +2,21 @@ name: Scrape rec center counts
 
 on:
   schedule:
-    # Every 30 min at :07 and :37 (GitHub drops more runs at the top of the hour).
+    # Backup schedule: every 15 min at :07/:22/:37/:52 (GitHub drops more runs at the
+    # top of the hour, and often skips scheduled runs anyway; cron-job.org is the main trigger).
     # Cron is UTC: 13:00-06:59 UTC covers 6:00 AM-10:30 PM Pacific in both PST and PDT.
     # The "Check open hours" step skips runs outside IMA hours.
-    - cron: "7,37 13-23,0-6 * * *"
-  workflow_dispatch:          # lets you click "Run workflow" manually (always scrapes)
+    - cron: "7,22,37,52 13-23,0-6 * * *"
+  workflow_dispatch:          # cron-job.org triggers this; also the manual "Run workflow" button
 
 permissions:
   contents: write
+
+# The timer and the backup schedule can fire close together; run them one at a time
+# so two runs never push at once.
+concurrency:
+  group: scrape
+  cancel-in-progress: false
 
 jobs:
   scrape:
@@ -19,7 +26,7 @@ jobs:
         id: hours
         run: |
           now=$(TZ=America/Los_Angeles date +%H%M)
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || { [ "$now" -ge 0600 ] && [ "$now" -le 2230 ]; }; then
+          if [ "$now" -ge 0600 ] && [ "$now" -le 2230 ]; then
             echo "open=true" >> "$GITHUB_OUTPUT"
           else
             echo "IMA closed at $now Pacific, skipping"
