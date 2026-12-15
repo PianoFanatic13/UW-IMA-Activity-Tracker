@@ -527,3 +527,8 @@ fetched_utc,updated_local,location_id,location,count,capacity,is_closed
 2026-12-15T19:30:20Z,2026-12-15T11:22:37.503,11990,Universal Locker Room 3,6,81,False
 2026-12-15T19:30:20Z,2026-12-15T11:22:38.19,11987,Weight Room (1st Floor),37,200,False
 2026-12-15T19:30:20Z,2026-12-15T11:22:38.88,11982,Climbery,2,10,False
+2026-12-15T20:45:16Z,2026-12-15T12:40:28.643,12008,North Cardio (4th Floor),9,36,False
+2026-12-15T20:45:16Z,2026-12-15T12:40:29.55,12007,South Cardio (4th Floor),7,50,False
+2026-12-15T20:45:16Z,2026-12-15T12:40:30.83,11980,Universal Locker Room 1,7,112,False
+2026-12-15T20:45:16Z,2026-12-15T12:40:31.533,12001,Cardio Room (2nd Floor),20,200,False
+2026-12-15T20:45:16Z,2026-12-15T12:40:32.257,11987,Weight Room (1st Floor),49,200,False
