@@ -585,3 +585,8 @@ fetched_utc,updated_local,location_id,location,count,capacity,is_closed
 2026-12-16T01:45:16Z,2026-12-15T17:30:10.443,11984,Racquetball/Handball Courts (Lower Level),0,8,False
 2026-12-16T01:45:16Z,2026-12-15T17:30:11.27,11983,Squash Courts (Lower Level),0,6,False
 2026-12-16T01:45:16Z,2026-12-15T17:30:12.053,11981,Crimp Town,0,20,False
+2026-12-16T19:30:19Z,2026-12-16T11:29:06.81,12008,North Cardio (4th Floor),10,36,False
+2026-12-16T19:30:19Z,2026-12-16T11:29:07.427,12007,South Cardio (4th Floor),14,50,False
+2026-12-16T19:30:19Z,2026-12-16T11:29:07.88,12006,Track,5,20,False
+2026-12-16T19:30:19Z,2026-12-16T11:29:08.333,12004,Pariseau Gym,1,45,False
+2026-12-16T19:30:19Z,2026-12-16T11:29:08.803,12005,Studio 316,0,50,False
