@@ -611,3 +611,6 @@ fetched_utc,updated_local,location_id,location,count,capacity,is_closed
 2026-12-16T19:45:21Z,2026-12-16T11:45:02.223,11984,Racquetball/Handball Courts (Lower Level),0,8,False
 2026-12-16T19:45:21Z,2026-12-16T11:45:02.647,11983,Squash Courts (Lower Level),0,6,False
 2026-12-16T19:45:21Z,2026-12-16T11:45:03.083,11981,Crimp Town,0,20,False
+2026-12-16T20:00:37Z,2026-12-16T11:51:36.447,11978,Universal Locker Room 2,1,54,False
+2026-12-16T20:00:37Z,2026-12-16T11:50:59.38,12001,Cardio Room (2nd Floor),10,200,False
+2026-12-16T20:00:37Z,2026-12-16T11:50:59.91,11987,Weight Room (1st Floor),51,200,False
